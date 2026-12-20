@@ -218,7 +218,7 @@ p{font-size:1.7rem;line-height:1.7;color:var(--ink);}
 .case{display:grid;grid-template-columns:auto 1fr;gap:2.6rem;align-items:center;height:100%;}
 .shot{position:relative;justify-self:center;}
 .shot img{
-  display:block;height:74vh;width:auto;max-width:100%;
+  display:block;height:var(--shot-h,74vh);width:auto;max-width:100%;   /* 偏方的截图可在页面上用 style="--shot-h:62vh" 调小 */
   border-radius:22px;box-shadow:var(--shadow);border:5px solid #fff;outline:2px solid var(--blue-line);
 }
 .shot img.marked{position:absolute;top:0;left:0;opacity:0;transition:opacity .5s ease;}
@@ -230,8 +230,25 @@ p{font-size:1.7rem;line-height:1.7;color:var(--ink);}
   box-shadow:0 6px 16px rgba(217,72,59,.35);border:3px solid #fff;
 }
 .quiz-msg.sms::before{content:"📱 手机短信";}
+.quiz-msg.moments::before{content:"💬 朋友圈";}
+.quiz-msg.post::before{content:"📱 网上帖子";}
+.quiz-msg.video::before{content:"🎬 短视频";}
+/* 横版截图：左栏放宽，图按栏宽缩放 */
+.case.wide{grid-template-columns:1fr 1.1fr;}
+@media (max-width:1100px){.case.wide{grid-template-columns:.85fr 1.15fr;}}
+.case.wide .shot > img{height:auto;width:auto;max-width:100%;max-height:64vh;}
+/* 揭晓后浮现的「证据图」（如原始旧照片、真通报）：位置用行内 style 调 */
+.shot .proof{position:absolute;z-index:3;opacity:0;pointer-events:none;transform:translateY(14px) rotate(2deg);transition:opacity .45s ease,transform .45s ease;}
+.shot .proof img{display:block;height:auto;width:100%;max-height:none;border-color:#fff;outline:3px solid var(--green);}
+.shot .proof .proof-tag{
+  position:absolute;top:-.85em;left:-.5em;z-index:2;background:var(--green);color:#fff;
+  font-size:1.15rem;font-weight:900;padding:.2em .75em;border-radius:10px;border:3px solid #fff;
+  box-shadow:0 6px 16px rgba(46,158,107,.35);white-space:nowrap;
+}
+.revealed .shot .proof{opacity:1;transform:rotate(2deg);}
 .quiz-msg .attach{display:block;margin-top:.5em;padding-top:.5em;border-top:2px dashed var(--blue-line);font-size:1.45rem;color:var(--ink-soft);}
 .answer .aitem .n{color:#fff;background:var(--red);border-radius:50%;width:1.45em;height:1.45em;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9em;margin-top:.1em;}
+@media (max-width:1100px){.shot img{max-height:56vh;}}   /* 窄屏（如 1024 投影）截图让出位置给题目 */
 .revealed .case .think{display:none;}   /* 揭晓后「先想想」就不需要了，腾出空间 */
 @media (max-height:860px){              /* 矮屏（如 1366×768 笔记本）收紧一点 */
   .case .quiz-msg{font-size:1.45rem;}
@@ -239,6 +256,7 @@ p{font-size:1.7rem;line-height:1.7;color:var(--ink);}
   .case .reveal-btn{font-size:1.6rem;padding:.4em 1em;}
   .case .answer .atitle{font-size:1.4rem;}
   .case .answer .aitem{font-size:1.3rem;margin:.2em 0;}
+  .revealed .case .quiz-msg .attach{display:none;}   /* 矮屏揭晓后收起附注，答案里已有 */
 }
 
 /* 网址拆解：前面谁都能随便写，最后一段才是真主人（钓鱼网址通用） */
@@ -291,6 +309,22 @@ p{font-size:1.7rem;line-height:1.7;color:var(--ink);}
   .scene-body{gap:.55rem;padding:.8em 1em;}
   .answer .result{font-size:1.2rem;}
   .answer .src{font-size:1rem;}
+}
+
+/* 时间线：同一个谣言反复翻新（旧闻翻新类案例通用） */
+.timeline{display:flex;flex-direction:column;gap:.7rem;}
+.tl{
+  display:flex;align-items:center;gap:1rem;background:#fff;border:2px solid var(--blue-line);
+  border-radius:14px;padding:.55em 1em;font-size:1.45rem;line-height:1.45;color:var(--ink);
+  box-shadow:0 4px 12px rgba(26,58,107,.06);
+}
+.tl .yr{flex-shrink:0;min-width:5.4em;text-align:center;background:var(--blue);color:#fff;font-weight:900;border-radius:999px;padding:.15em .6em;font-size:.95em;}
+.tl b{color:var(--blue);}
+.tl.now{border-color:#f0b8b1;background:#fff6f5;}
+.tl.now .yr{background:var(--red);}
+@media (max-height:860px){
+  .tl{font-size:1.2rem;padding:.45em .9em;}
+  .timeline{gap:.55rem;}
 }
 
 /* 页眉小吉祥物 */

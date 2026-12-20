@@ -16,10 +16,18 @@
 
 **下载整个文件夹，双击 `index.html`** 就能像放映一样使用，无需联网、无需安装任何东西。
 
+项目里有两份可以放映的课件，用的是同一套播放器：
+
+| 双击打开 | 是什么 | 适合 |
+|---|---|---|
+| `index.html` | **主课件**（31 页）：套路 → 查证方法 → 口诀 → 练习 → 3 个精选真实案例 → 收尾 | 一节完整的课 |
+| `cases.html` | **真实案例库**（21 页）：17 个有官方出处的真实诈骗 / 谣言案例，第一页是分类目录 | 讲完主课件后按需挑着讲，或单独办一场「案例分享」 |
+
 - **翻页**：点屏幕两侧的大圆箭头 `‹ ›`；或按键盘 `←` `→`；手机上左右滑动；底部小圆点可直接跳到某页。
 - **练习题**：练习页上点橙色「👆 点我看破绽」按钮，答案才展开——适合现场先让大家猜、再揭晓。
 - **全屏放映**：按 `F11`（Windows）效果最好。
-- 想直接看某一页：地址后面加 `#页码`，例如 `index.html#16` 直接打开第 16 页。
+- 想直接看某一页：地址后面加 `#页码` 或 `#文件名`，例如 `index.html#16`、`cases.html#case-14-ebike-415.html`。
+- 案例库第一页是**目录**：点案例名直接跳过去，讲完按 `Home` 键回到目录。
 
 > 也可以只打开某一页单独看：`slides/` 里每个 HTML 都能独立双击打开。
 
@@ -29,17 +37,21 @@
 
 ```
 guard-our-family/
-├── index.html          ← 播放器外壳：双击这个启动，按顺序加载所有页面
-├── slides.js           ← 【页面清单】唯一的“目录”文件，增删/排序页面只改这里
+├── index.html          ← 主课件外壳：双击这个启动
+├── slides.js           ← 主课件的【页面清单】，增删/排序页面只改这里
+├── cases.html          ← 真实案例库外壳：双击这个启动
+├── cases.js            ← 案例库的【页面清单】
 ├── assets/
 │   ├── style.css       ← 所有页面共用的样式（改配色/字号就改这里，全局生效）
-│   └── slide.js        ← 每页都引入的小助手（在外壳里转发键盘/滑动操作）
-├── slides/             ← 37 个独立页面，一页一个 HTML，可单独打开
-│   ├── 01-cover.html
-│   ├── 02-why-hard.html
-│   ├── … 一直到 26-closing.html
-│   └── case-*.html     ← 「真实案例」系列（真截图 + 拆解），按需插在任意位置
-├── images/             ← 所有插图（PNG），全部用 AI 生成，提示词见文末
+│   ├── slide.js        ← 每页都引入的小助手（在外壳里转发键盘/滑动/目录跳转）
+│   ├── player.js       ← 播放器：翻页、圆点、页码、缺页提示（两个外壳共用）
+│   └── player.css      ← 播放器外壳的样式
+├── slides/             ← 一页一个 HTML，可单独打开
+│   ├── 01-cover.html … 26-closing.html   ← 主课件正文
+│   ├── case-00-index.html                ← 案例库目录
+│   ├── case-01-*.html … case-17-*.html   ← 真实案例（主课件和案例库都能引用）
+│   └── case-99-summary.html              ← 真实案例小结
+├── images/             ← 插图（AI 生成，提示词见文末）+ 真实案例截图（case_*.jpg，已打码，出处见文末）
 ├── LICENSE             ← MIT 许可
 └── README.md           ← 就是本文件
 ```
@@ -47,7 +59,7 @@ guard-our-family/
 ### 为什么这样设计？（可维护 / 可共享）
 
 - **一页一个文件**：每个 `slides/*.html` 都是**完整独立**的网页，只引用共用样式，**不依赖任何其它页面**。所以随便删掉某几页，其余页面都照常工作。
-- **清单与内容分离**：页面的顺序和启用与否，全部集中在 `slides.js` 一个文件里。增删改排序只动这一行，不用碰播放器逻辑。
+- **清单与内容分离**：页面的顺序和启用与否，全部集中在清单文件里（主课件 `slides.js`、案例库 `cases.js`）。同一个页面可以同时出现在两份清单里；增删改排序只动一行，不用碰播放器逻辑。
 - **样式单一来源**：所有视觉风格集中在 `assets/style.css`。改一次，全部页面统一变。
 - **纯静态、零依赖**：没有框架、不用打包、不用服务器。任何人下载 zip、双击即用，也方便放到 GitHub Pages。
 
@@ -88,17 +100,25 @@ guard-our-family/
 > ```
 
 ### ➖ 删一页（推荐做法）
-打开 `slides.js`，把那一行**删掉**（或前面加 `//` 注释掉）即可。这一页就从放映里消失，其余页面完全不受影响。
+打开 `slides.js`（案例库是 `cases.js`），把那一行**删掉**（或前面加 `//` 注释掉）即可。这一页就从放映里消失，其余页面完全不受影响。
 > 也可以顺手把 `slides/` 里对应的 HTML 文件删掉。**万一忘了删文件、也不影响**——但如果反过来只删了文件、`slides.js` 里还留着那一行，放映到该页时会显示一个友好的「这一页暂时打不开」提示，跟着提示把清单里那行删掉就好。
 
-### 📸 加一个真实案例（真截图）
-1. **先打码再入库**：截图里的车牌、姓名、手机号、身份证号、**二维码**（防止观众现场扫码中招）一律遮挡。可参考 `case-01-honda-recall.html` 的做法：做一张「干净版」+ 一张「红圈标注版」（同尺寸），点「看破绽」时标注版自动浮现。
-2. **核实后再上墙**：写进幻灯片的「真相」要有官方出处（警方通报、市场监管总局、辟谣平台等），出处 URL 以 HTML 注释形式留在对应页面里，方便日后复查。
-3. 有截图：复制 `slides/case-01-honda-recall.html` 当模板；没有截图（只有新闻报道）：复制 `slides/case-02-medical-insurance.html`，左边「现场还原」的 `.bubble` 里**只放报道原文**（引号内为原话），过程叙述放 `.aside`。换完在 `slides.js` 里加一行即可。
-4. 讲课时间不够？在 `slides.js` 里把不讲的案例那行注释掉即可，小结页不受影响。
+### 📸 加一个真实案例
+1. **先打码再入库**：截图里的车牌、姓名、昵称、头像、手机号、身份证号、**二维码**（防止观众现场扫码中招）一律遮挡。
+2. **核实后再上墙**：写进幻灯片的「真相」要有官方出处（警方通报、市场监管部门、中国互联网联合辟谣平台等），并亲自打开原文核对引文和数字。出处 URL 以 HTML 注释形式留在对应页面里，方便日后复查。
+3. **挑模板**（复制后换图换字）：
+   | 情况 | 模板 | 说明 |
+   |---|---|---|
+   | 竖版截图 | `case-11-retiree-pension.html` | 截图太大可在 `.shot` 上用 `style="--shot-h:60vh"` 调小 |
+   | 横版截图 | `case-13-c7-license.html` | `.case` 加 `wide` |
+   | 截图 + 揭晓后浮现「证据图」 | `case-16-old-fire-photo.html` | `.proof` 放旧照片 / 真通报等，位置用行内 style 调 |
+   | 截图 + 红圈标注 | `case-01-honda-recall.html` | 干净版 + 同尺寸的红圈标注版 |
+   | 只有新闻报道、没有截图 | `case-02-medical-insurance.html` | 左边「现场还原」的 `.bubble` 里**只放报道原文**，过程叙述放 `.aside` |
+4. **登记**：在 `cases.js` 里加一行；再到 `slides/case-00-index.html` 目录里加一个链接（`<a href="文件名" data-go>`）。想放进主课件，就在 `slides.js` 里也加一行。
+5. 讲课时间不够？在清单里把不讲的案例那行注释掉即可，小结页不受影响。
 
 ### ↕️ 调整顺序
-在 `slides.js` 里上下挪动对应的行即可。
+在 `slides.js`（或 `cases.js`）里上下挪动对应的行即可。
 
 ### 🎨 改配色 / 字号 / 整体风格
 编辑 `assets/style.css`。顶部 `:root` 里是主色板（蓝、暖橙、红、绿等），改一处，全部页面统一生效。
@@ -107,7 +127,9 @@ guard-our-family/
 
 ---
 
-## 📑 每页内容概要（共 37 页）
+## 📑 每页内容概要
+
+### 主课件 `index.html`（共 31 页）
 
 | # | 文件 | 内容 |
 |---|------|------|
@@ -133,21 +155,39 @@ guard-our-family/
 | 20 | `20-quiz-impersonate.html` | 练习②**冒充子女要钱**（点击揭晓答案） |
 | 21 | `21-quiz-qrcode.html` | 练习③**扫码领补贴**（点击揭晓答案） |
 | 22 | `22-quiz-health.html` | 练习④**神药停西药**（点击揭晓答案） |
-| 23 | `case-01-honda-recall.html` | **真实案例①假冒本田召回短信**——真截图（已打码），点击揭晓后浮现 6 处红圈破绽 |
-| 24 | `case-01b-honda-check.html` | 真实案例①拆解——照抄真召回公告、真召回不发钱、看网址认真主人、三步核实 |
-| 25 | `case-02-medical-insurance.html` | 真实案例②**冒充医保「取消扣费」**——77 岁老人被要密码、装共享屏幕（甘肃敦煌） |
-| 26 | `case-03-fake-police.html` | 真实案例③**冒充公安「安全账户」**——「你涉嫌洗钱」、假逮捕令、买新手机（湖北黄石） |
-| 27 | `case-04-ai-voice.html` | 真实案例④**AI 合成「孙子」声音**——打伤同学要私了，陌生人上门取钱（湖北黄石） |
-| 28 | `case-05-express-refund.html` | 真实案例⑤**快递破损「赔 35 元」**——诱装远程控制软件，35 万险被转走（江苏南京） |
-| 29 | `case-06-free-checkup.html` | 真实案例⑥**免费体检卖疗程**——免费按摩→「专家」查出大病→每次 1~2 万（北京） |
-| 30 | `case-07-online-soldier.html` | 真实案例⑦**网上「军人」带投资**——先给小甜头、提现要再充，损失 100.97 万（北京） |
-| 31 | `case-08-gold-card.html` | 真实案例⑧**社保卡「金卡」领补贴**——根本没有金卡、没有「2026 综合补贴」 |
-| 32 | `case-09-health-rumor.html` | 真实案例⑨**「70 岁以上就医新规」谣言**——真新规被张冠李戴，吓你转发 |
-| 33 | `case-99-summary.html` | 真实案例小结——骗子三招 / 您的三步（停·查·问，96110）/ 黑屏就拔卡断网 |
-| 34 | `23-more-drills.html` | 再练两条（真图配错地点 / 养生文卖货） |
-| 35 | `24-six-steps.html` | 现场查一条的六步流程 |
-| 36 | `25-bottom-line.html` | 最重要的底线——不确定就先不转 |
-| 37 | `26-closing.html` | 结束语——不造谣、不信谣、不传谣 + 温馨全家福 |
+| 23 | `case-01-honda-recall.html` | 真实案例：**假冒车企召回短信**——网友真截图（已打码），揭晓后浮现 6 处红圈破绽 |
+| 24 | `case-01b-honda-check.html` | 拆解：照抄真召回公告、真召回不发钱、看网址认真主人、三步核实 |
+| 25 | `case-11-retiree-pension.html` | 真实案例：**「退休工资延迟发放，不晃脸认证无法调资」**群消息 |
+| 26 | `case-12-ai-anchor.html` | 真实案例：**AI 伪造央视主持人卖「鱼油」**（其实是糖果标准） |
+| 27 | `case-99-summary.html` | 真实案例小结——骗子三招 / 您的三步（停·查·问，96110）/ 黑屏就拔卡断网 |
+| 28 | `23-more-drills.html` | 再练两条（真图配错地点 / 养生文卖货） |
+| 29 | `24-six-steps.html` | 现场查一条的六步流程 |
+| 30 | `25-bottom-line.html` | 最重要的底线——不确定就先不转 |
+| 31 | `26-closing.html` | 结束语——不造谣、不信谣、不传谣 + 温馨全家福 |
+
+### 真实案例库 `cases.html`（共 21 页）
+
+第 1 页是分类目录，最后一页是小结。每个案例都是「先看原文 → 先想想 → 点我看破绽 → 结果和出处」。
+
+| 分类 | 文件 | 案例 | 有截图 |
+|---|---|---|---|
+| 📞 诈骗电话·短信 | `case-01-honda-recall.html` + `case-01b-honda-check.html` | 假冒车企召回「统一赔偿 2800 元」 | ✅ 网友真截图 |
+| | `case-02-medical-insurance.html` | 冒充医保局「取消扣费」——77 岁老人被要密码、装共享屏幕（甘肃敦煌） | 现场还原 |
+| | `case-03-fake-police.html` | 冒充公安「安全账户」——「你涉嫌洗钱」、假逮捕令（湖北黄石） | 现场还原 |
+| | `case-04-ai-voice.html` | AI 合成「孙子」声音——打伤同学要私了（湖北黄石） | 现场还原 |
+| | `case-05-express-refund.html` | 快递破损「赔 35 元」——诱装远程控制软件（江苏南京） | 现场还原 |
+| 📢 假通知·假政策 | `case-11-retiree-pension.html` | 「退休工资延迟发放，不晃脸认证无法调资」（吉林白山辟谣） | ✅ |
+| | `case-08-gold-card.html` | 社保卡「金卡」、「2026 年度综合补贴」扫码领钱 | 现场还原 |
+| | `case-09-health-rumor.html` | 「4 月 1 日起 70 岁以上老人就医新规」 | 现场还原 |
+| | `case-13-c7-license.html` | 「老头乐」C7 驾照要试点 | ✅ |
+| | `case-17-fake-police-notice.html` | 假冒简阳公安「警情通报：9 死 11 伤」——揭晓后浮现真通报 | ✅ |
+| 🕰️ 旧闻翻新 | `case-10-un-move.html` + `case-10b-un-timeline.html` | 「联合国总部要搬来」——同一个谣言十年换了好几个城市 | ✅ |
+| | `case-16-old-fire-photo.html` | 「游仙区昨晚厂房大火」——揭晓后浮现 2022 年的原微博 | ✅ |
+| | `case-14-ebike-415.html` | 「4·15 电动车淘汰赛，全国严查旧车」（配图还是 AI 生成的） | ✅ |
+| 💰 骗钱套路 | `case-06-free-checkup.html` | 免费按摩、免费体检查出「大病」，每次 1~2 万（北京） | 现场还原 |
+| | `case-07-online-soldier.html` | 网上「军人」带投资，损失 100.97 万（北京） | 现场还原 |
+| 🤖 AI 造假 | `case-12-ai-anchor.html` | AI 伪造央视主持人卖「深海鱼油」 | ✅ |
+| | `case-15-ai-quake-boy.html` | 西藏地震「废墟里的戴帽小男孩」——AI 生成；揭晓后浮现网友留言 | ✅ |
 
 ---
 
@@ -182,11 +222,27 @@ python generate_image.py "……提示词……" -i images/mascot.png -o images/
 | `quiz_impersonate.png` | 第 20 页 | Impersonation scam: worried grandma holding a phone with an urgent money-asking chat; behind, a masked shadowy figure secretly puppeteering a "fake child", cautionary, no text |
 | `quiz_qrcode.png` | 第 21 页 | Fake subsidy QR scam: a phone with a fake red government seal + QR code, a ticking alarm clock urging hurry, a sneaky hand hiding an ID card & bank card; grandpa raises "stop" palm, no text |
 | `quiz_health.png` | 第 22 页 | Miracle-cure scam: a sneaky salesman presenting a golden bottle of fake "miracle pills" and sweeping away real prescription medicine; grandpa shakes his head no and points to a trustworthy real doctor, no text |
-| `ending.png` | 第 37 页 | Heartwarming closing: grandpa + grandma with their happy family (children & grandchildren) all smiling, a protective checkmark shield over the whole family, cozy warm tone, no text |
+| `ending.png` | 第 31 页 | Heartwarming closing: grandpa + grandma with their happy family (children & grandchildren) all smiling, a protective checkmark shield over the whole family, cozy warm tone, no text |
 
 ---
 
-> 📸 `case_honda_sms.jpg` / `case_honda_sms_marked.jpg`（第 23 页）**不是 AI 生成**，是网友真实收到的诈骗短信截图，已遮挡车牌、号码中间四位和诈骗二维码；标注版另加了 ①~⑥ 红圈。
+### 📸 真实案例截图（不是 AI 生成）
+
+`images/case_*.jpg` 是真实流传的诈骗 / 谣言截图，用于公益科普中的介绍和评论：
+
+| 图片 | 来源 | 本项目做的处理 |
+|---|---|---|
+| `case_honda_sms*.jpg` | 网友投稿（项目维护者提供） | 遮挡车牌、号码中间四位、诈骗二维码；标注版加 ①~⑥ 红圈 |
+| `case_un_xian_moments.jpg` | 澎湃新闻 2019-08-01（转载上海网络辟谣，「假」字章为原图所加） | 裁掉底部带网名的评论 |
+| `case_retiree_pension.jpg` | 「白山社会保险」「网信白山」，中国互联网联合辟谣平台 2026-01-15 | 无 |
+| `case_ai_anchor.jpg` | 北京日报 2025-10-15（据央视新闻；「AI伪造广告」为原报道标注，人物形象系 AI 伪造） | 裁出竖屏画面 |
+| `case_c7_license.jpg` | 中国互联网联合辟谣平台（今日辟谣 2025-11-24） | 模糊发布者头像、昵称 |
+| `case_ebike_415.jpg` | 上海辟谣平台（解放日报）2026-04-16 | 无 |
+| `case_ai_quake_boy.jpg`、`case_ai_quake_comments.jpg` | 新京报，中国互联网联合辟谣平台 2025-01-09（昵称头像原已打码） | 留言图裁剪 |
+| `case_old_fire_post.jpg`、`case_old_fire_2022.jpg` | 四川互联网举报辟谣平台 2026-04-21；「绵阳消防」微博 2022-04-19（经央广网报道） | 模糊发布者头像、昵称；微博图裁剪 |
+| `case_jianyang_fake.jpg`、`case_jianyang_real.jpg` | 成都网络辟谣 / 简阳市公安局，中国互联网联合辟谣平台 2026-12-09 | 模糊评论区头像、昵称 |
+
+> ⚠️ 这些截图的著作权归原发布方所有，**不在本项目 MIT 许可范围内**。二次分发时请保留出处；如原发布方有异议，请联系删除。
 
 ---
 
@@ -194,11 +250,14 @@ python generate_image.py "……提示词……" -i images/mascot.png -o images/
 
 - 代码与文档采用 **[MIT 许可](LICENSE)**：可自由使用、修改、分发，包括商用，只需保留版权与许可声明。
 - 文案基于《微信群假消息快速判断指南》整理改编，面向中老年读者做了口语化和互动化处理。
-- 插图由 AI（gpt-image-2）生成；「真实案例」页的截图为真实诈骗短信（已打码）。
+- 插图由 AI（gpt-image-2）生成；「真实案例」页的截图为真实流传的诈骗 / 谣言截图（已打码），来源见上表，不在 MIT 许可范围内。
 - 真实案例的核实出处（每个页面的 HTML 注释里也有对应链接）：
-  - ②[敦煌市融媒体中心（凤凰网甘肃）2026-05-25](https://gs.ifeng.com/c/8tOSce6FoHq) · ③[央视新闻（公安部刑侦局转发）2026-06-13](https://finance.sina.com.cn/wm/2026-06-13/doc-inichhar1469258.shtml) · ④[湖北日报 2026-04-03](https://news.hubeidaily.net/mobile/c_5343735.html) · ⑤[南京市公安局 2026-03-09](https://gaj.nanjing.gov.cn/aqff/202603/t20260309_5801928.html)
-  - ⑥⑦[公安部新闻发布会 2026-06-12](https://finance.sina.com.cn/wm/2026-06-12/doc-iniceccm3497943.shtml) · ⑧[新华网（全国网络辟谣）2026-10-13](https://www.xinhuanet.com/government/20261013/a3a68b569cf34ef28720f69d5f5ad154/c.html) · ⑨[中国互联网联合辟谣平台 2026-03-31](https://www.piyao.org.cn/20260331/dc5a688db7bc4c39bbe7c427c359e13e/c.html)
-  - ①[市场监管总局召回公告（2025-06-30）](https://www.mee.gov.cn/ywgz/dqhjbh/ydyhjgl/jdcpfzh/202506/t20250630_1122197.shtml) · [市场监管总局防骗提醒（2026-11-17）](https://www.samr.gov.cn/xw/sj/art/2026/art_0d29e363e0924c82b61b1b1bb6ea6b1b.html) · [深圳市公安局通报（2026-12-11）](https://ga.sz.gov.cn/JMHD/YWZSK/XJGL_ZS/content/post_13107841.html)
+  - 医保：[敦煌市融媒体中心（凤凰网甘肃）2026-05-25](https://gs.ifeng.com/c/8tOSce6FoHq) · 公安：[央视新闻（公安部刑侦局转发）2026-06-13](https://finance.sina.com.cn/wm/2026-06-13/doc-inichhar1469258.shtml) · AI 孙子：[湖北日报 2026-04-03](https://news.hubeidaily.net/mobile/c_5343735.html) · 快递：[南京市公安局 2026-03-09](https://gaj.nanjing.gov.cn/aqff/202603/t20260309_5801928.html)
+  - 免费体检、军人投资：[公安部新闻发布会 2026-06-12](https://finance.sina.com.cn/wm/2026-06-12/doc-iniceccm3497943.shtml) · 社保卡金卡：[新华网（全国网络辟谣）2026-10-13](https://www.xinhuanet.com/government/20261013/a3a68b569cf34ef28720f69d5f5ad154/c.html) · 70 岁就医：[中国互联网联合辟谣平台 2026-03-31](https://www.piyao.org.cn/20260331/dc5a688db7bc4c39bbe7c427c359e13e/c.html)
+  - 联合国总部搬迁：[中国互联网联合辟谣平台 2019-03-20](https://www.piyao.org.cn/2019-03/20/c_1210086848.htm) · [澎湃新闻 2019-08-01](https://m.thepaper.cn/newsDetail_forward_4061891) · [澎湃新闻 2019-08-18](https://m.thepaper.cn/newsDetail_forward_4195255) · [今日辟谣 2024-10-18（成都）](https://www.xiongan.gov.cn/2024-10/18/c_1212405483.htm)
+  - 退休工资：[联合辟谣平台 2026-01-15](https://www.piyao.org.cn/20260114/d475ac4e095840d2868f7863c36ecfec/c.html) · AI 假主播：[北京市市场监管局 2025-10-16](https://scjgj.beijing.gov.cn/zwxx/scjgdt/202510/t20251016_4226645.html)、[北京日报 2025-10-15](https://news.bjd.com.cn/2025/10/15/11354110.shtml) · C7 驾照：[今日辟谣 2025-11-24](https://kfqgw.beijing.gov.cn/zwgkkfq/ztzl/qwpy/202511/t20251124_4302418.html)
+  - 电动车：[上海辟谣平台 2026-04-16](https://m.jfdaily.com/wx/detail.do?id=1097571) · AI 地震男孩：[联合辟谣平台 2025-01-09](https://www.piyao.org.cn/20250109/f71d2e0ff091441c8541d0c58ce5354d/c.html) · 绵阳旧照片：[联合辟谣平台 2026-04-21](https://www.piyao.org.cn/20260420/38687a2b2ce54608a716ebbd645e59a4/c.html) · 简阳假通报：[联合辟谣平台 2026-12-09](https://www.piyao.org.cn/20261209/cca64446485f4b4eb29a81e9692dde20/c.html)
+  - 车企召回：[市场监管总局召回公告（2025-06-30）](https://www.mee.gov.cn/ywgz/dqhjbh/ydyhjgl/jdcpfzh/202506/t20250630_1122197.shtml) · [市场监管总局防骗提醒（2026-11-17）](https://www.samr.gov.cn/xw/sj/art/2026/art_0d29e363e0924c82b61b1b1bb6ea6b1b.html) · [深圳市公安局通报（2026-12-11）](https://ga.sz.gov.cn/JMHD/YWZSK/XJGL_ZS/content/post_13107841.html)
 - 特别欢迎用于社区科普、老年大学、家庭讲解等公益场景，也欢迎二次创作与再分享。
 - 也欢迎贡献更多反诈主题（AI 换脸、拟声电话等）——沿用同一套播放器和绘本风格即可，做法见上方维护说明。
 

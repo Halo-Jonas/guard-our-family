@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>真实案例 · AI 假主播卖「鱼油」 · 假消息判断指南</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <!-- 截图：北京日报 2025-10-15（据央视新闻，长安街知事）https://news.bjd.com.cn/2025/10/15/11354110.shtml
+       画面中「AI伪造广告」为原报道所加标注；人物形象系 AI 伪造，并非本人
+       通报：北京市市场监督管理局 2025-10-16 https://scjgj.beijing.gov.cn/zwxx/scjgdt/202510/t20251016_4226645.html
+       「实际执行标准为糖果」「经鉴定……完全是利用AI技术伪造生成」均见北京日报报道 -->
+  <section class="slide accent-slide">
+    <img class="mini-mascot" src="../images/mascot.png" alt="查查爷爷">
+    <div class="slide-inner">
+      <span class="kicker">真实案例 · AI 造假　北京 · 2025 年 10 月通报</span>
+      <div class="case">
+        <div class="shot" style="--shot-h:66vh">
+          <span class="real-tag">新闻报道截图</span>
+          <img src="../images/case_ai_anchor.jpg" alt="短视频：酷似央视主持人的形象在推销深海多烯鱼油，画面标注「AI伪造广告」">
+        </div>
+        <div class="quiz-q">
+          <div class="quiz-msg video">「央视主持人」正在播报：「深海多烯鱼油 太振奋人心了 我国报道了」
+            <span class="attach">📎 直播间写着：适合头晕头痛、手麻脚麻、记忆下降人群；「拍一发六 够吃一年」</span>
+          </div>
+          <div class="think">🤔 先想想：央视主持人都推荐了，能买吗？</div>
+          <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show');document.body.classList.toggle('revealed')">👆 点我看破绽</button>
+          <div class="answer">
+            <div class="atitle">🔎 破绽在这里：</div>
+            <div class="aitem"><span class="x">✗</span><div>经鉴定，主持人形象<b>完全是 AI 伪造</b>——脸和声音都能造</div></div>
+            <div class="aitem"><span class="x">✗</span><div>正经新闻节目<b>不会</b>叫您下单买东西</div></div>
+            <div class="aitem"><span class="x">✗</span><div>这「鱼油」执行的是<b>糖果标准</b>，普通食品，<b>治不了病</b></div></div>
+            <div class="result lost">🚔 结果：北京海淀区市场监管局查处，商家受到行政处罚——北京首度出手整治这类 AI 冒名广告</div>
+            <div class="src">出处：北京市市场监管局 2025-10-16 · 北京日报（据央视新闻）2025-10-15</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<script src="../assets/slide.js"></script>
+</body>
+</html>

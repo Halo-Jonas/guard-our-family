@@ -43,4 +43,13 @@
     if (Math.abs(e.deltaY) < 30 && Math.abs(e.deltaX) < 30) return;
     tell((e.deltaY > 0 || e.deltaX > 0) ? 'next' : 'prev');
   }, { passive: true });
+
+  // 带 data-go 的链接（如目录页 <a href="case-xx.html" data-go>）：
+  // 在放映里点击 → 让外层直接跳到那一页；单独打开页面时，链接照常打开那个文件。
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-go]');
+    if (!a) return;
+    e.preventDefault();
+    try { window.parent.postMessage({ __slideGoFile: a.getAttribute('href') }, '*'); } catch (x) {}
+  });
 })();

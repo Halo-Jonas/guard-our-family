@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>真实案例库 · 目录 · 假消息判断指南</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .toc{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .toc-group{background:#fff;border:2px solid var(--blue-line);border-radius:16px;padding:.75em .95em;box-shadow:0 6px 18px rgba(26,58,107,.07);}
+  .toc-title{font-size:1.45rem;font-weight:900;color:var(--blue-deep);margin-bottom:.35em;}
+  .toc a{display:block;font-size:1.25rem;line-height:1.45;color:var(--ink);text-decoration:none;padding:.22em .45em;border-radius:8px;font-weight:600;}
+  .toc a::before{content:"▸ ";color:var(--warm-deep);}
+  .toc a:hover{background:var(--blue-soft);color:var(--blue);}
+  .toc-help{background:var(--blue-soft);}
+  .toc-help p{font-size:1.15rem;line-height:1.6;color:var(--ink-soft);}
+  @media (max-height:860px){
+    .toc-page h2{font-size:2.4rem;margin-bottom:.35em;}
+    .toc a{font-size:1.08rem;padding:.15em .4em;}
+    .toc-title{font-size:1.25rem;}
+    .toc-help p{font-size:1rem;}
+  }
+  @media (max-width:900px){ .toc{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+  <section class="slide">
+    <img class="mini-mascot" src="../images/mascot.png" alt="查查爷爷">
+    <div class="slide-inner toc-page">
+      <span class="kicker">真实案例库 · 目录</span>
+      <h2>这些，都是真实发生过的</h2>
+      <!-- 链接带 data-go：在 cases.html 里点击会直接跳到那一页（文件名要和 cases.js 里一致） -->
+      <div class="toc">
+        <div class="toc-group">
+          <div class="toc-title">📞 诈骗电话 · 短信</div>
+          <a href="case-01-honda-recall.html" data-go>假冒车企召回「赔 2800 元」</a>
+          <a href="case-02-medical-insurance.html" data-go>冒充医保局「取消扣费」</a>
+          <a href="case-03-fake-police.html" data-go>冒充公安「安全账户」</a>
+          <a href="case-04-ai-voice.html" data-go>AI 合成「孙子」的声音</a>
+          <a href="case-05-express-refund.html" data-go>快递破损「赔 35 元」</a>
+        </div>
+        <div class="toc-group">
+          <div class="toc-title">📢 假通知 · 假政策</div>
+          <a href="case-11-retiree-pension.html" data-go>退休工资「延迟发放」</a>
+          <a href="case-08-gold-card.html" data-go>社保卡「金卡」领补贴</a>
+          <a href="case-09-health-rumor.html" data-go>「70 岁以上就医新规」</a>
+          <a href="case-13-c7-license.html" data-go>「老头乐」C7 驾照</a>
+          <a href="case-17-fake-police-notice.html" data-go>假冒「警情通报」</a>
+        </div>
+        <div class="toc-group">
+          <div class="toc-title">🕰️ 旧闻翻新</div>
+          <a href="case-10-un-move.html" data-go>「联合国总部要搬来」</a>
+          <a href="case-16-old-fire-photo.html" data-go>「昨晚厂房大火」是旧照片</a>
+          <a href="case-14-ebike-415.html" data-go>「4·15 电动车淘汰赛」</a>
+        </div>
+        <div class="toc-group">
+          <div class="toc-title">💰 骗钱套路</div>
+          <a href="case-06-free-checkup.html" data-go>免费体检查出「大病」</a>
+          <a href="case-07-online-soldier.html" data-go>网上「军人」带投资</a>
+        </div>
+        <div class="toc-group">
+          <div class="toc-title">🤖 AI 造假</div>
+          <a href="case-12-ai-anchor.html" data-go>AI 假主播卖「鱼油」</a>
+          <a href="case-15-ai-quake-boy.html" data-go>AI「地震小男孩」</a>
+        </div>
+        <div class="toc-group toc-help">
+          <div class="toc-title">💡 怎么用</div>
+          <p>点案例名，直接跳过去。<br>每个案例先让大家猜，再点「看破绽」。<br>讲完按 <b>Home</b> 键回到目录。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<script src="../assets/slide.js"></script>
+</body>
+</html>
