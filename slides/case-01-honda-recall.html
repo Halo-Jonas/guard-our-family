@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>真实案例① 假冒本田召回短信 · 假消息判断指南</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <section class="slide accent-slide">
+    <img class="mini-mascot" src="../images/mascot.png" alt="查查爷爷">
+    <div class="slide-inner">
+      <span class="kicker">真实案例 ①　假冒车企召回 · 2026 年 12 月网友收到</span>
+      <div class="case">
+        <!-- 截图已遮挡车牌、号码中间四位和诈骗二维码；标注版在点「看破绽」后浮现 -->
+        <div class="shot">
+          <span class="real-tag">真实截图 · 已打码</span>
+          <img src="../images/case_honda_sms.jpg" alt="假冒本田召回短信截图（已打码）">
+          <img class="marked" src="../images/case_honda_sms_marked.jpg" alt="同一截图，红圈标出六处破绽" aria-hidden="true">
+        </div>
+        <div class="quiz-q">
+          <div class="quiz-msg sms">「【中国本田】您的车辆涉及高压燃油泵隐患……后续将<b>取消质保服务</b>，请进入官网联系客服处理：HONDA.syymzk.com」
+            <span class="attach">📎 附图：盖着红章的「理赔通知」——每位车主统一<b>赔偿 2800 元</b>，打到银行卡或支付宝</span>
+          </div>
+          <div class="think">🤔 先想想：真是本田发的吗？这钱能领吗？</div>
+          <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show');document.body.classList.toggle('revealed')">👆 点我看破绽</button>
+          <div class="answer">
+            <div class="atitle">🔎 破绽在这里（对照左图红圈）：</div>
+            <div class="aitem"><span class="n">1</span><div><b>私人手机号</b>发来的「官方通知」，先打个问号</div></div>
+            <div class="aitem"><span class="n">2</span><div><b>召回只修车，不发钱</b>——「赔 2800 元」是鱼饵</div></div>
+            <div class="aitem"><span class="n">3</span><div>网址是假的：真主人是最后的 <b>syymzk.com</b>，跟本田无关</div></div>
+            <div class="aitem"><span class="n">4</span><div>叫您用<b>「自带浏览器」</b>打开——多半是想躲开微信拦截</div></div>
+            <div class="aitem"><span class="n">5</span><div>「取消质保」「移交司法」——<b>吓您赶紧办</b></div></div>
+            <div class="aitem"><span class="n">6</span><div>能报出您的<b>车牌号</b>≠官方，信息可能早被泄露</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<script src="../assets/slide.js"></script>
+</body>
+</html>

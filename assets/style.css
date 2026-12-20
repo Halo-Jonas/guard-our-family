@@ -212,6 +212,87 @@ p{font-size:1.7rem;line-height:1.7;color:var(--ink);}
   font-size:1.4rem;font-weight:800;padding:.2em .9em;border-radius:999px;margin-bottom:.3em;width:fit-content;
 }
 
+/* ============ 真实案例：真截图 + 揭晓时浮现红圈标注 ============ */
+/* 用法：.case 两栏（左截图、右题目）；左边 .shot 里放两张同尺寸的图：
+   干净版 + 标注版(.marked)。点「看破绽」时给 body 加 .revealed，标注版淡入。 */
+.case{display:grid;grid-template-columns:auto 1fr;gap:2.6rem;align-items:center;height:100%;}
+.shot{position:relative;justify-self:center;}
+.shot img{
+  display:block;height:74vh;width:auto;max-width:100%;
+  border-radius:22px;box-shadow:var(--shadow);border:5px solid #fff;outline:2px solid var(--blue-line);
+}
+.shot img.marked{position:absolute;top:0;left:0;opacity:0;transition:opacity .5s ease;}
+.revealed .shot img.marked{opacity:1;}
+.shot .real-tag{
+  position:absolute;top:-.7em;left:-.8em;z-index:2;
+  background:var(--red);color:#fff;font-size:1.25rem;font-weight:900;
+  padding:.2em .8em;border-radius:10px;transform:rotate(-6deg);
+  box-shadow:0 6px 16px rgba(217,72,59,.35);border:3px solid #fff;
+}
+.quiz-msg.sms::before{content:"📱 手机短信";}
+.quiz-msg .attach{display:block;margin-top:.5em;padding-top:.5em;border-top:2px dashed var(--blue-line);font-size:1.45rem;color:var(--ink-soft);}
+.answer .aitem .n{color:#fff;background:var(--red);border-radius:50%;width:1.45em;height:1.45em;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9em;margin-top:.1em;}
+.revealed .case .think{display:none;}   /* 揭晓后「先想想」就不需要了，腾出空间 */
+@media (max-height:860px){              /* 矮屏（如 1366×768 笔记本）收紧一点 */
+  .case .quiz-msg{font-size:1.45rem;}
+  .case .quiz-msg .attach{font-size:1.2rem;}
+  .case .reveal-btn{font-size:1.6rem;padding:.4em 1em;}
+  .case .answer .atitle{font-size:1.4rem;}
+  .case .answer .aitem{font-size:1.3rem;margin:.2em 0;}
+}
+
+/* 网址拆解：前面谁都能随便写，最后一段才是真主人（钓鱼网址通用） */
+.url-demo{
+  background:#fff;border:3px solid var(--blue-line);border-radius:16px;
+  padding:.8em 1em;box-shadow:0 6px 18px rgba(26,58,107,.08);text-align:center;
+}
+.url-demo .title{font-size:1.45rem;font-weight:900;color:var(--blue-deep);margin-bottom:.35em;}
+.url-demo .url{font-family:Consolas,"Courier New",monospace;font-size:2.3rem;font-weight:800;letter-spacing:.02em;}
+.url-demo .fake{color:#8a97a8;}
+.url-demo .owner{color:var(--red);border-bottom:5px solid var(--red);}
+.url-demo .legend{display:flex;flex-direction:column;gap:.15em;font-size:1.25rem;margin-top:.5em;color:var(--ink-soft);font-weight:600;}
+.url-demo .legend b{color:var(--red);}
+.url-demo .real{font-size:1.25rem;margin-top:.45em;padding-top:.45em;border-top:2px dashed var(--blue-line);color:var(--green);font-weight:700;}
+
+/* ============ 真实案例（无截图）：左边「现场还原」，右边点击揭晓 ============ */
+/* 用法：<div class="case text-case"> 左 .scene，右 .quiz-q。
+   .bubble 里只放报道原文（引号内为原话），.aside 放过程叙述。 */
+.case.text-case{grid-template-columns:1fr 1.05fr;}
+.scene{
+  background:#fff;border:3px solid var(--blue-line);border-radius:26px;overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+}
+.scene-head{
+  background:var(--blue);color:#fff;padding:.55em 1em;font-size:1.45rem;font-weight:800;
+  display:flex;align-items:center;gap:.5em;
+}
+.scene-head small{font-size:.85em;font-weight:600;opacity:.88;}
+.scene-body{background:#f3f7fc;padding:1em 1.1em;display:flex;flex-direction:column;gap:.75rem;}
+.bubble{
+  align-self:flex-start;max-width:94%;background:#fff;border:2px solid var(--blue-line);
+  border-radius:4px 18px 18px 18px;padding:.55em .9em;
+  font-size:1.55rem;line-height:1.5;font-weight:700;color:var(--ink);
+  box-shadow:0 3px 10px rgba(26,58,107,.06);
+}
+.bubble .who{display:block;font-size:.72em;font-weight:700;color:var(--ink-soft);margin-bottom:.15em;}
+.aside{font-size:1.3rem;line-height:1.55;color:var(--ink-soft);padding:.1em 0 .1em .8em;border-left:5px solid var(--warm);}
+.aside b{color:var(--red);}
+.scene-who{padding:.6em 1.1em;font-size:1.35rem;font-weight:800;color:var(--blue-deep);border-top:2px dashed var(--blue-line);}
+/* 揭晓区里的「结果」和「出处」 */
+.answer .result{margin-top:.55em;padding:.5em .75em;border-radius:12px;font-size:1.4rem;line-height:1.45;font-weight:800;}
+.answer .result.lost{background:#fde8e6;color:#b8362a;}
+.answer .result.saved{background:#e2f4ea;color:#1f7a50;}
+.answer .result.info{background:#fff1d6;color:#8a5a00;}
+.answer .src{font-size:1.1rem;color:#7a8899;margin-top:.45em;}
+@media (max-height:860px){
+  .scene-head{font-size:1.25rem;}
+  .bubble{font-size:1.3rem;}
+  .aside,.scene-who{font-size:1.12rem;}
+  .scene-body{gap:.55rem;padding:.8em 1em;}
+  .answer .result{font-size:1.2rem;}
+  .answer .src{font-size:1rem;}
+}
+
 /* 页眉小吉祥物 */
 .mini-mascot{position:absolute;top:3.2vh;right:4vw;width:9vh;height:9vh;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 16px rgba(26,58,107,.2);background:#fff;z-index:3;}
 
@@ -232,6 +313,8 @@ p{font-size:1.7rem;line-height:1.7;color:var(--ink);}
   p,.card{font-size:1.35rem;}
   .two-col{grid-template-columns:1fr;gap:1.2rem;overflow-y:auto;}
   .quiz{grid-template-columns:1fr;gap:1.2rem;overflow-y:auto;}
+  .case{grid-template-columns:1fr;gap:1.2rem;overflow-y:auto;}
+  .shot img{height:auto;max-height:60vh;}
   .figure img{max-height:38vh;}
   .punch{font-size:1.7rem;}
   .mantra .word{font-size:2.2rem;}
