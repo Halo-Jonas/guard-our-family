@@ -6,50 +6,49 @@
 <title>真实案例 · 拆解与核实 · 假消息判断指南</title>
 <link rel="stylesheet" href="../assets/style.css">
 <style>
-  /* 本页内容较多，卡片字号略收 */
-  .check .card{font-size:1.4rem;padding:.8em 1.1em;}
-  .check .step{font-size:1.4rem;padding:.55em .9em;}
-  @media (max-height:860px){            /* 矮屏（如 1366×768 笔记本）再收一点 */
-    .check h2{font-size:2.4rem;margin-bottom:.35em;}
-    .check .kicker{font-size:1.3rem;margin-bottom:.5em;}
-    .check .card,.check .step{font-size:1.22rem;}
-    .check .cards{gap:.8rem;}
-    .check .url-demo .url{font-size:1.9rem;}
-    .check .punch{font-size:1.6rem !important;}
-  }
+  /* 本页内容较多，字号略收（仍不小于 1.95rem） */
+  .card{font-size:2rem;line-height:1.42;padding:.45em .7em;}
+  .step{font-size:2.05rem;line-height:1.35;padding:.32em .6em;}
+  .punch{font-size:2.3rem;padding:.35em .8em;}
+  .body{gap:.9rem;}
+  .head{margin-bottom:.6rem;}
 </style>
 </head>
 <body>
   <section class="slide">
     <img class="mini-mascot" src="../images/mascot.png" alt="查查爷爷">
-    <div class="slide-inner check">
-      <span class="kicker">真实案例 · 拆开看看　假冒车企召回</span>
-      <h2>收到「召回赔钱」短信，这样拆穿</h2>
-      <div class="two-col" style="height:auto;align-items:start;gap:2.2rem">
-        <div class="cards">
-          <!-- 来源：市场监管总局召回公告（2025-06-30，生态环境部网站转载）
-               https://www.mee.gov.cn/ywgz/dqhjbh/ydyhjgl/jdcpfzh/202506/t20250630_1122197.shtml -->
-          <div class="card"><span class="ic">🧩</span><div><b>狡猾在哪：</b>「召回原因」是从<b>真实召回公告</b>里原样抄的——2025 年本田确实召回过约 38 万辆车，<b>免费</b>更换高压燃油泵。<b>真话掺假话</b>，最像真的。</div></div>
-          <!-- 来源：《缺陷汽车产品召回管理条例》第十九条；市场监管总局提醒（2026-11-17） -->
-          <div class="card"><span class="ic">🔧</span><div><b>真召回什么样：</b>厂家<b>免费修车、换零件</b>，用挂号信或 4S 店通知您。<b>不发赔偿款</b>，不要银行卡、验证码。</div></div>
-          <!-- 来源：深圳市公安局（2026-12-11）https://ga.sz.gov.cn/JMHD/YWZSK/XJGL_ZS/content/post_13107841.html -->
-          <div class="card"><span class="ic">🚔</span><div><b>警方已通报：</b>深圳警方 2026 年 12 月通报过一模一样的话术——「统一赔偿 2800 元」「不办就取消质保」「2 小时内办理」。</div></div>
-        </div>
-        <div class="col-text" style="gap:.9rem">
-          <div class="url-demo">
-            <div class="title">🔍 看网址：盯住<b style="color:var(--red)">最后一段</b></div>
-            <div class="url"><span class="fake">HONDA.</span><span class="owner">syymzk.com</span></div>
-            <div class="legend"><span>「HONDA.」前面谁都能随便写</span><span><b>syymzk.com</b> 才是真主人</span></div>
-            <div class="real">✔ 本田中国真官网是 honda.com.cn</div>
+    <div class="slide-inner">
+      <header class="head">
+        <span class="kicker">拆开看看</span>
+        <h2>收到「召回赔钱」短信，这样拆穿</h2>
+      </header>
+      <div class="body">
+        <div class="two-col" style="flex:none;align-items:stretch;gap:2rem">
+          <div class="col-text" style="gap:1.1rem;justify-content:space-between">
+            <!-- 来源：市场监管总局召回公告（2025-06-30，生态环境部网站转载）
+                 https://www.mee.gov.cn/ywgz/dqhjbh/ydyhjgl/jdcpfzh/202506/t20250630_1122197.shtml -->
+            <div class="card"><span class="ic">🧩</span><div><b>狡猾在哪：</b>「召回原因」照抄<b>真公告</b>：2025 年本田真召回过约 38 万辆车，<b>免费</b>换油泵。真话掺假话。</div></div>
+            <!-- 来源：《缺陷汽车产品召回管理条例》第十九条；市场监管总局提醒（2026-11-17） -->
+            <div class="card"><span class="ic">🔧</span><div><b>真召回：</b>厂家<b>免费修车换件</b>，用挂号信或 4S 店通知您。<b>不发赔偿款</b>，不要银行卡、验证码。</div></div>
+            <!-- 来源：深圳市公安局（2026-12-11）https://ga.sz.gov.cn/JMHD/YWZSK/XJGL_ZS/content/post_13107841.html -->
+            <div class="card"><span class="ic">🚔</span><div><b>警方已通报：</b>深圳警方 2026 年 12 月通报过同样话术——「统一赔偿 2800 元」「2 小时内办理」。</div></div>
           </div>
-          <div class="steps">
-            <div class="step"><span class="num">1</span><div><b>不点</b>链接、<b>不扫</b>二维码、<b>不回</b>短信</div></div>
-            <div class="step"><span class="num">2</span><div>打<b>购车 4S 店</b>电话（用您自己存的号码）问一问</div></div>
-            <div class="step"><span class="num">3</span><div>或上市场监管总局召回网站 <b>samrdprc.org.cn</b>，输入车架号查</div></div>
+          <div class="col-text" style="gap:1.1rem;justify-content:space-between">
+            <div class="url-demo">
+              <div class="title">🔍 看网址：盯住<b class="red-text">最后一段</b></div>
+              <div class="url"><span class="fake">HONDA.</span><span class="owner">syymzk.com</span></div>
+              <div class="legend">前面随便写，<b>syymzk.com</b> 才是真主人</div>
+              <div class="real">✔ 本田中国真官网是 honda.com.cn</div>
+            </div>
+            <div class="steps" style="gap:.6rem">
+              <div class="step"><span class="num">1</span><div><b>不点</b>链接、<b>不扫</b>码、<b>不回</b>短信</div></div>
+              <div class="step"><span class="num">2</span><div>打自己存的<b>购车 4S 店</b>电话问</div></div>
+              <div class="step"><span class="num">3</span><div>上市场监管总局召回网站 <b>samrdprc.org.cn</b>，输入车架号查</div></div>
+            </div>
           </div>
         </div>
+        <div class="punch center">召回只修车，从来不发钱！要卡号、要验证码的，一律是骗子</div>
       </div>
-      <div class="punch" style="margin-top:1.1rem;text-align:center;font-size:2rem;padding:.55em 1em">召回只修车，从来不发钱！要卡号、要验证码的，一律是骗子</div>
     </div>
   </section>
 <script src="../assets/slide.js"></script>

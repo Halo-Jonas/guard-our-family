@@ -1,6 +1,8 @@
 /* =========================================================================
    player.css — 放映外壳的样式（index.html / cases.html 共用）
    页面内容的样式都在 style.css，这里只管外壳：翻页按钮、圆点、页码、缺页提示。
+   尺寸用 rem，跟着 style.css 里的「宽屏画布」一起缩放；
+   箭头在左右 5.2rem 的留白里，圆点和页码在底部 3.4rem 的留白里，不会盖住内容。
    ========================================================================= */
 html,body{height:100%;margin:0;background:var(--blue-deep);overflow:hidden;}
 #stage{position:fixed;inset:0;width:100vw;height:100vh;border:0;background:#fff;}
@@ -8,51 +10,59 @@ html,body{height:100%;margin:0;background:var(--blue-deep);overflow:hidden;}
 /* 导航按钮 */
 .nav-btn{
   position:fixed;top:50%;transform:translateY(-50%);
-  width:74px;height:74px;border-radius:50%;
+  width:3.8rem;height:7rem;border-radius:1.9rem;
   background:rgba(255,255,255,.92);
-  border:3px solid var(--blue);color:var(--blue);
-  font-size:2.4rem;font-weight:900;cursor:pointer;z-index:50;
-  box-shadow:0 8px 24px rgba(26,58,107,.25);
-  display:flex;align-items:center;justify-content:center;
+  border:.15rem solid var(--blue);color:var(--blue);
+  font-size:3.4rem;line-height:1;font-weight:900;cursor:pointer;z-index:50;
+  box-shadow:0 .4rem 1.2rem rgba(26,58,107,.25);
+  display:flex;align-items:center;justify-content:center;padding-bottom:.5rem;
   transition:transform .15s,background .15s;user-select:none;
 }
-.nav-btn:hover{background:var(--blue);color:#fff;transform:translateY(-50%) scale(1.08);}
+.nav-btn:hover{background:var(--blue);color:#fff;transform:translateY(-50%) scale(1.05);}
 .nav-btn:active{transform:translateY(-50%) scale(.95);}
-.nav-btn.prev{left:2.5vw;}
-.nav-btn.next{right:2.5vw;}
+.nav-btn.prev{left:.7rem;}
+.nav-btn.next{right:.7rem;}
 .nav-btn:disabled{opacity:.25;cursor:default;}
 
 .dots{
-  position:fixed;bottom:2.4vh;left:50%;transform:translateX(-50%);
-  display:flex;gap:.6rem;z-index:50;
+  position:fixed;bottom:.6rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:.5rem;z-index:50;
   background:rgba(255,255,255,.75);padding:.6rem 1rem;border-radius:999px;
-  box-shadow:0 4px 16px rgba(26,58,107,.15);
-  max-width:80vw;flex-wrap:wrap;justify-content:center;
+  box-shadow:0 .2rem .8rem rgba(26,58,107,.15);
 }
-.dot{width:15px;height:15px;border-radius:50%;background:var(--blue-line);cursor:pointer;transition:transform .15s,background .15s;border:none;padding:0;}
-.dot.active{background:var(--blue);transform:scale(1.35);}
+.dot{width:.9rem;height:.9rem;border-radius:50%;background:var(--blue-line);cursor:pointer;transition:transform .15s,background .15s;border:none;padding:0;}
+.dot.active{background:var(--blue);transform:scale(1.4);}
 
-.page-num{
-  position:fixed;bottom:2.8vh;right:3vw;z-index:50;
-  font-size:1.4rem;font-weight:800;color:var(--blue);
-  background:rgba(255,255,255,.85);padding:.25em .8em;border-radius:999px;
-  box-shadow:0 3px 10px rgba(26,58,107,.12);
+.page-num,.hint{
+  position:fixed;bottom:.6rem;z-index:50;line-height:1.4;
+  background:rgba(255,255,255,.85);padding:.15em .8em;border-radius:999px;
+  box-shadow:0 .15rem .5rem rgba(26,58,107,.12);
 }
-.hint{
-  position:fixed;bottom:2.8vh;left:3vw;z-index:50;
-  font-size:1.25rem;color:var(--ink-soft);
-  background:rgba(255,255,255,.8);padding:.3em .8em;border-radius:999px;
-  box-shadow:0 3px 10px rgba(26,58,107,.1);
-}
+.page-num{right:1rem;font-size:1.5rem;font-weight:800;color:var(--blue);}
+.hint{left:1rem;font-size:1.3rem;color:var(--ink-soft);}
+
 /* 清单为空时的提示 */
 #empty{
   position:fixed;inset:0;display:none;align-items:center;justify-content:center;
   flex-direction:column;gap:1rem;text-align:center;color:var(--ink-soft);
-  font-size:1.6rem;padding:2rem;background:var(--paper);
+  font-size:2.2rem;padding:2rem;background:var(--paper);
 }
 /* 缺页提示：盖在 iframe 上，默认隐藏 */
 #missOverlay{
   position:fixed;inset:0;z-index:20;display:none;
-  flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  text-align:center;padding:24px;background:var(--paper2);
+  flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+  text-align:center;padding:2rem;background:var(--paper2);
+  font-size:1.8rem;line-height:1.6;color:var(--ink-soft);
+}
+#missOverlay .t{font-size:2.6rem;font-weight:800;color:var(--blue);}
+#missOverlay .d{max-width:44rem;}
+
+/* 竖屏手机：箭头挪到底部，圆点和提示收起，只留页码 */
+@media (max-aspect-ratio:1/1){
+  .nav-btn,.nav-btn:hover,.nav-btn:active{top:auto;bottom:1rem;transform:none;}
+  .nav-btn{width:9rem;height:5.6rem;border-radius:2.8rem;}
+  .nav-btn.prev{left:1.4rem;}
+  .nav-btn.next{right:1.4rem;}
+  .dots,.hint{display:none;}
+  .page-num{right:auto;left:50%;transform:translateX(-50%);bottom:2.2rem;font-size:2rem;}
 }

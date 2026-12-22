@@ -9,13 +9,25 @@
 <body>
   <section class="slide accent-slide">
     <div class="slide-inner">
-      <span class="kicker">再练两条</span>
-      <h2>换个花样，还是这套办法</h2>
-      <div class="cards">
-        <div class="card"><span class="ic">🖼️</span><div><b>真图配错地点：</b>图是真的，地点或时间被改了。查——图片<b>最早出现的时间</b>、原报道里的<b>地点</b>，和现在的文字对不对得上。</div></div>
-        <div class="card"><span class="ic">📄</span><div><b>看着很专业的养生文：</b>有医生照片、医院标志、流畅文字，却<b>没有原文链接</b>。查——医生在不在、科室对不对、医院官方发没发、<b>结尾是不是开始卖货</b>。</div></div>
+      <header class="head">
+        <span class="kicker">再练两条</span>
+        <h2>换个花样，还是这套办法</h2>
+      </header>
+      <div class="body">
+        <div class="cards" style="grid-template-columns:1fr 1fr;gap:1.8rem">
+          <div class="drill">
+            <img src="../images/drill_place.jpg" alt="同一张照片，被说成两个地方、两个日期">
+            <div><b class="t">真图，配错了地点</b>
+            <p>图是真的，地点或时间被改了。查：图片<b>最早哪天出现</b>？原报道说的<b>是哪里</b>？</p></div>
+          </div>
+          <div class="drill">
+            <img src="../images/drill_article.jpg" alt="看着专业的养生文，最后变成卖货">
+            <div><b class="t">看着很专业的养生文</b>
+            <p>有医生照片、医院标志，却<b>没有原文链接</b>。查：医生在不在、医院发没发、<b>结尾是不是卖货</b>？</p></div>
+          </div>
+        </div>
+        <div class="punch center">找情绪词 → 找来源 → 查日期 → 查原话 → 问 AI → 决定转不转</div>
       </div>
-      <div class="punch" style="margin-top:1rem;text-align:center">找情绪词 → 找来源 → 查日期 → 查原话 → 问 AI 要证据 → 决定转不转</div>
     </div>
   </section>
 <script src="../assets/slide.js"></script>

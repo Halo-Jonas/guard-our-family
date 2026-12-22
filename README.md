@@ -24,8 +24,8 @@
 | `cases.html` | **真实案例库**（21 页）：17 个有官方出处的真实诈骗 / 谣言案例，第一页是分类目录 | 讲完主课件后按需挑着讲，或单独办一场「案例分享」 |
 
 - **翻页**：点屏幕两侧的大圆箭头 `‹ ›`；或按键盘 `←` `→`；手机上左右滑动；底部小圆点可直接跳到某页。
-- **练习题**：练习页上点橙色「👆 点我看破绽」按钮，答案才展开——适合现场先让大家猜、再揭晓。
-- **全屏放映**：按 `F11`（Windows）效果最好。
+- **练习题**：练习页上点橙色「👆 点我看破绽」按钮，答案才展开——适合现场先让大家猜、再揭晓；再点一次可以收起答案，回到题目。
+- **全屏放映**：按 `F11`（Windows）效果最好。版面按 **16:9 宽屏**设计，笔记本、电视、投影上会整体等比缩放，字的比例不变；手机竖着拿会自动变成单栏、可上下滑动。
 - 想直接看某一页：地址后面加 `#页码` 或 `#文件名`，例如 `index.html#16`、`cases.html#case-14-ebike-415.html`。
 - 案例库第一页是**目录**：点案例名直接跳过去，讲完按 `Home` 键回到目录。
 
@@ -43,7 +43,7 @@ guard-our-family/
 ├── cases.js            ← 案例库的【页面清单】
 ├── assets/
 │   ├── style.css       ← 所有页面共用的样式（改配色/字号就改这里，全局生效）
-│   ├── slide.js        ← 每页都引入的小助手（在外壳里转发键盘/滑动/目录跳转）
+│   ├── slide.js        ← 每页都引入的小助手（点击揭晓、在外壳里转发键盘/滑动/目录跳转）
 │   ├── player.js       ← 播放器：翻页、圆点、页码、缺页提示（两个外壳共用）
 │   └── player.css      ← 播放器外壳的样式
 ├── slides/             ← 一页一个 HTML，可单独打开
@@ -90,8 +90,16 @@ guard-our-family/
 > </head>
 > <body>
 >   <section class="slide">
+>     <img class="mini-mascot" src="../images/mascot.png" alt="查查爷爷">
 >     <div class="slide-inner">
->       <!-- 你的内容 -->
+>       <header class="head">
+>         <span class="kicker">小标签</span>
+>         <h2>大标题（17 个字以内，一行放得下）</h2>
+>       </header>
+>       <div class="two-col" style="--cols:1fr 1fr">   <!-- 左右比例可调 -->
+>         <div class="col-text"> … 文字 … </div>
+>         <div class="figure"><img src="../images/xxx.jpg" alt="图片说明"></div>
+>       </div>
 >     </div>
 >   </section>
 > <script src="../assets/slide.js"></script>
@@ -109,19 +117,26 @@ guard-our-family/
 3. **挑模板**（复制后换图换字）：
    | 情况 | 模板 | 说明 |
    |---|---|---|
-   | 竖版截图 | `case-11-retiree-pension.html` | 截图太大可在 `.shot` 上用 `style="--shot-h:60vh"` 调小 |
+   | 竖版截图 | `case-11-retiree-pension.html` | 截图太大可在 `.shot` 上用 `style="--shot-h:34rem"` 调小 |
    | 横版截图 | `case-13-c7-license.html` | `.case` 加 `wide` |
    | 截图 + 揭晓后浮现「证据图」 | `case-16-old-fire-photo.html` | `.proof` 放旧照片 / 真通报等，位置用行内 style 调 |
    | 截图 + 红圈标注 | `case-01-honda-recall.html` | 干净版 + 同尺寸的红圈标注版 |
    | 只有新闻报道、没有截图 | `case-02-medical-insurance.html` | 左边「现场还原」的 `.bubble` 里**只放报道原文**，过程叙述放 `.aside` |
 4. **登记**：在 `cases.js` 里加一行；再到 `slides/case-00-index.html` 目录里加一个链接（`<a href="文件名" data-go>`）。想放进主课件，就在 `slides.js` 里也加一行。
-5. 讲课时间不够？在清单里把不讲的案例那行注释掉即可，小结页不受影响。
+5. **题目要像真骗子说的话**：消息原文里不要提前露馅。例如扫码骗局，骗子只会说「扫码就能领」，不会一上来就说要身份证、银行卡——这些放到「破绽」里再讲。
+6. 讲课时间不够？在清单里把不讲的案例那行注释掉即可，小结页不受影响。
 
 ### ↕️ 调整顺序
 在 `slides.js`（或 `cases.js`）里上下挪动对应的行即可。
 
 ### 🎨 改配色 / 字号 / 整体风格
 编辑 `assets/style.css`。顶部 `:root` 里是主色板（蓝、暖橙、红、绿等），改一处，全部页面统一生效。
+
+**宽屏画布规则**（改版式前请先看）：整页是一块 `96rem × 54rem` 的 16:9 画布，`1rem` 随屏幕缩放（1080p 下 = 20px）。
+- 尺寸一律写 `rem` / `em`，不要写 `px`、`vh`，这样在任何宽屏上版面都一样。
+- **给老年人看，字要大**：标题 3.8rem，正文不小于 2rem（1080p 下 40px）；小标签 1.6rem 起；只有「出处」可以更小。
+- 内容放不下时，**先删字、再调左右比例，不要缩小字号**。
+- 左右各留 5.2rem 给翻页箭头，底部留 3.4rem 给圆点和页码。
 
 > ⚠️ 小提示：浏览器对本地文件（`file://`）缓存较凶。改完 `slides.js` 或样式后如果没变化，按 `Ctrl+F5` 强制刷新，或关掉标签页重开。
 
@@ -193,7 +208,7 @@ guard-our-family/
 
 ## 🎨 插图与生成提示词（gpt-image-2）
 
-所有插图都是用 **Azure `gpt-image-2`** 生成的，统一「暖色手绘绘本风、圆润粗线条、蓝白点缀、无文字」。
+所有插图都是用 **Azure `gpt-image-2`**（第二批新图用 `gpt-image-2.6`）生成的，统一「暖色手绘绘本风、圆润粗线条、蓝白点缀、无文字」。
 
 **画风统一的关键做法**：先生成吉祥物基准形象 `mascot.png`，之后每张图都把它作为**参考图**（`-i mascot.png`）传入，让「查查爷爷」在各页保持同一张脸、同一套蓝马甲。生成命令形如：
 
@@ -207,22 +222,31 @@ python generate_image.py "……提示词……" -i images/mascot.png -o images/
 |----------|------|-------------------|
 | `mascot.png` | 吉祥物基准（全场复用） | Friendly elderly Chinese grandpa detective mascot, round reading glasses, kind smile, white hair & short beard, holding a big magnifying glass, soft blue vest over white shirt, rounded thick outlines, cozy picture-book style, blue-and-white accents, clean off-white background, no text, full body, centered |
 | `cover.png` | 封面 | The same grandpa + a kind grandma on a cozy sofa, both leaning in looking curiously at a big smartphone, grandpa holding magnifying glass to the phone, warm living room, empty space upper area for title, wide, no text |
-| `trick1_authority.png` | 第 2、4 页 | Fake-authority health rumor: a glowing phone shows a blurry faceless doctor avatar in white coat + a red official stamp, a big question mark where the doctor's name should be, a worried elder looks at it, no text |
+| `trick1_authority.png` | 第 3、4 页（六张套路图在第 3 页都有缩略图） | Fake-authority health rumor: a glowing phone shows a blurry faceless doctor avatar in white coat + a red official stamp, a big question mark where the doctor's name should be, a worried elder looks at it, no text |
 | `trick2_photo.png` | 第 5 页 | "One photo, whole story made up": one innocent photo on a phone, around it several fake speech bubbles / identities (vacation, speech, chef, scientist, superhero) reusing the same picture, gently humorous, no text |
 | `trick3_scare.png` | 第 6 页 | Scare tactics: a phone bursting with red exclamation marks, flames, shocked emoji; the calm grandpa mascot stands beside it unbothered, humorous contrast, no text |
 | `trick4_forward.png` | 第 7 页 | Moral-kidnapping forwarding: a phone with many forwarding arrows spreading to green group-chat bubbles, guilt-tripping hearts / hooks, a gentle grandma hesitates with finger on chin, no text |
 | `trick5_oldnews.png` | 第 8 页 | Old news repackaged: an old yellowed newspaper wrapped in shiny new gift wrapping with a red "today/urgent" ribbon, a wall calendar flipping through different years, dusty old papers nearby, no text |
 | `trick6_selling.png` | 第 9 页 | Health article turning into a sales pitch: a long scroll—top has friendly health icons (heart, vegetables), bottom suddenly becomes an ad with supplement bottles, a QR code, a price tag; grandpa raises an eyebrow, no text |
 | `health_line.png` | 第 10 页 | Health safety bottom-line: grandpa raises an open palm "stop" gesture protecting an elder; behind, a real doctor in white coat at a proper hospital, and a crossed-out sketchy salesman offering suspicious pills, reassuring, no text |
-| `ask_ai.png` | 第 11、13 页 | Using AI to fact-check: grandpa holding a phone showing a friendly glowing AI robot with a checkmark + magnifying glass; a small thought bubble shows the AI can also be unsure; hopeful "magic vs magic" tone, no text |
+| `ask_ai.png` | 第 11 页 | Using AI to fact-check: grandpa holding a phone showing a friendly glowing AI robot with a checkmark + magnifying glass; a small thought bubble shows the AI can also be unsure; hopeful "magic vs magic" tone, no text |
 | `channels.png` | 第 14 页 | Official rumor-debunking channels: grandpa pointing at a screen showing a trustworthy official verification site with a big blue shield + checkmark and a search bar, small official-building icons around, no text |
 | `mantra_guide.png` | 第 16 页 | Grandpa as a cheerful guide giving a thumbs up, big warm smile, holding magnifying glass, soft sparkles, **empty space on the LEFT** for large text, no text |
 | `exercise.png` | 第 18 页 | Spot-the-problem: grandpa using magnifying glass to inspect a suspicious chain message on a big phone, red circles highlighting the suspicious parts (faceless doctor, urgent clock, forwarding arrow), playful detective tone, no text |
 | `quiz_prize.png` | 第 19 页 | Lottery-prize scam: a flashy "You Won!" phone screen with confetti, trophy, money bag, but a sneaky hook reaches out to grab a bank card; grandpa beside it looking skeptical, no text |
 | `quiz_impersonate.png` | 第 20 页 | Impersonation scam: worried grandma holding a phone with an urgent money-asking chat; behind, a masked shadowy figure secretly puppeteering a "fake child", cautionary, no text |
-| `quiz_qrcode.png` | 第 21 页 | Fake subsidy QR scam: a phone with a fake red government seal + QR code, a ticking alarm clock urging hurry, a sneaky hand hiding an ID card & bank card; grandpa raises "stop" palm, no text |
+| `quiz_qrcode.png` | 第 21 页 | Fake subsidy QR scam: grandpa raises an open "stop" palm; a dark-sleeved hand pushes forward a phone with a fake red seal + QR code as bait (gold coins, a red envelope, a fish hook hanging from the phone), a ringing alarm clock urging hurry, **no ID card or bank card**, no text |
 | `quiz_health.png` | 第 22 页 | Miracle-cure scam: a sneaky salesman presenting a golden bottle of fake "miracle pills" and sweeping away real prescription medicine; grandpa shakes his head no and points to a trustworthy real doctor, no text |
 | `ending.png` | 第 31 页 | Heartwarming closing: grandpa + grandma with their happy family (children & grandchildren) all smiling, a protective checkmark shield over the whole family, cozy warm tone, no text |
+| `why_hard.jpg` | 第 2 页 | A cute toy-like robot runs a printing machine churning out convincing fakes (faceless doctor photo, newspaper, microphone, video clip, paper with red seal); grandpa & grandma puzzled by two nearly identical photos, no text |
+| `ai_prompt.jpg` | 第 12 页（竖版 1024x1536） | Grandpa holds up a large phone and points at it; chat screen with one long message of six bullet lines and the friendly robot replying with a magnifying glass, no text |
+| `recheck.jpg` | 第 13 页 | Grandpa checks an official document with his magnifying glass, robot on a phone stand beside him, pinboard with three cards (link, institution, highlighted line) being ticked off, no text |
+| `keywords.jpg` | 第 15 页 | Grandpa at a desk typing in a tablet search bar; a long scroll of text boils down to three glowing keyword tiles (hospital, calendar, map pin), no text |
+| `rhyme.jpg` | 第 17 页（方形 1280x1280） | Grandpa performs a Chinese clapper-talk (kuaiban) in a courtyard, elderly neighbours clapping along on small stools, musical notes, red lantern, no text |
+| `drill_place.jpg` | 第 28 页（横幅 1536x768） | The very same photo shown twice as two polaroids with different map pins and calendar pages; grandpa spots the trick, no text |
+| `drill_article.jpg` | 第 28 页（横幅 1536x768） | A professional-looking health article scroll that turns into a supplement advert at the end, a broken-link icon, grandpa points at the bottles, no text |
+| `six_steps.jpg` | 第 29 页 | Grandpa teaches a warm community class; screen shows a path of six stepping stones to a green check shield, elderly students seen from behind, no text |
+| `bottom_line.jpg` | 第 30 页 | Grandma calmly moves her finger away from the share button, grandpa gives a thumbs up, a soft golden shield around both, cosy evening living room, no text |
 
 ---
 

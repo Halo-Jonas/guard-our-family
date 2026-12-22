@@ -24,9 +24,9 @@
     '<iframe id="stage" title="幻灯片" src="about:blank"></iframe>' +
     // 缺页提示：某页文件被删、但清单里还留着那一行时显示
     '<div id="missOverlay">' +
-      '<div style="font-size:1.7rem;font-weight:800;color:var(--blue)">这一页暂时打不开</div>' +
-      '<div style="font-size:1.2rem;color:var(--ink-soft)">找不到文件 <b id="missFile"></b></div>' +
-      '<div style="font-size:1.05rem;color:#8291a3;max-width:520px">如果是有意删除，请到 <b>' + manifest + '</b> 里把对应那一行也删掉，这个提示就会消失，其余页面不受影响。</div>' +
+      '<div class="t">这一页暂时打不开</div>' +
+      '<div>找不到文件 <b id="missFile"></b></div>' +
+      '<div class="d">如果是有意删除，请到 <b>' + manifest + '</b> 里把对应那一行也删掉，这个提示就会消失，其余页面不受影响。</div>' +
     '</div>' +
     '<button class="nav-btn prev" id="prevBtn" aria-label="上一页">‹</button>' +
     '<button class="nav-btn next" id="nextBtn" aria-label="下一页">›</button>' +
@@ -35,7 +35,7 @@
     '<div class="hint">← → 键翻页 · 手机可左右滑</div>' +
     '<div id="empty">' +
       '<div>还没有可显示的页面。</div>' +
-      '<div style="font-size:1.2rem">请检查 <b>' + manifest + '</b> 里的清单，或往 <b>slides/</b> 里添加页面。</div>' +
+      '<div>请检查 <b>' + manifest + '</b> 里的清单，或往 <b>slides/</b> 里添加页面。</div>' +
     '</div>');
 
   var stage       = document.getElementById('stage');

@@ -1,11 +1,21 @@
 /* =========================================================================
    slide.js — 每个 slides/*.html 页面都引入的小助手
-   作用：当页面被嵌在 index.html 的 iframe 里时，把键盘 / 滑动 / 滚轮
+   作用一：处理「👆 点我看破绽」按钮（放映、单独打开都有效）。
+   作用二：当页面被嵌在 index.html / cases.html 的 iframe 里时，把键盘 / 滑动 / 滚轮
    操作转发给外层的播放器，这样在子页面上按方向键、划屏也能翻页。
-   当页面被单独打开（直接双击 slides/xx.html）时，它什么也不做，页面照样能看。
    —— 这个文件不含任何“页面清单”，所以增删页面都不用动它。
    ========================================================================= */
 (function () {
+  // 点击揭晓：body 加 .revealed，答案、红圈标注、证据图一起出现；再点一次收回
+  var btn = document.querySelector('.reveal-btn');
+  if (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var on = document.body.classList.toggle('revealed');
+      btn.textContent = on ? '↩ 收起答案，再看一遍题目' : label;
+    });
+  }
+
   // 是否嵌在别的页面里（即 index.html 的 iframe 中）
   var embedded = window.parent && window.parent !== window;
   if (!embedded) return; // 单独打开时，无需转发
