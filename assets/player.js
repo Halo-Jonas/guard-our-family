@@ -50,6 +50,8 @@
   var idx = 0;
   var pageLoaded = false;   // 当前页是否已「报到」
   var missTimer = null;     // 缺页检测计时器
+  // 等多久没「报到」才算缺页：本地双击很快；放到网上要给慢网络留时间，否则会误报
+  var MISS_DELAY = location.protocol === 'file:' ? 500 : 10000;
 
   // 地址里的 #3 或 #case-xx.html → 第几页（找不到返回 -1）
   function indexFromHash() {
@@ -107,7 +109,7 @@
         missFile.textContent = 'slides/' + (LIST[idx].file || '?');
         missOverlay.style.display = 'flex';
       }
-    }, 500);
+    }, MISS_DELAY);
   }
   function next() { if (idx < LIST.length - 1) go(idx + 1); }
   function prev() { if (idx > 0) go(idx - 1); }

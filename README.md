@@ -52,6 +52,8 @@ guard-our-family/
 │   ├── case-01-*.html … case-17-*.html   ← 真实案例（主课件和案例库都能引用）
 │   └── case-99-summary.html              ← 真实案例小结
 ├── images/             ← 插图（AI 生成，提示词见文末）+ 真实案例截图（case_*.jpg，已打码，出处见文末）
+├── scripts/
+│   └── deploy.mjs      ← 一键部署到 Cloudflare Pages
 ├── LICENSE             ← MIT 许可
 └── README.md           ← 就是本文件
 ```
@@ -139,6 +141,24 @@ guard-our-family/
 - 左右各留 5.2rem 给翻页箭头，底部留 3.4rem 给圆点和页码。
 
 > ⚠️ 小提示：浏览器对本地文件（`file://`）缓存较凶。改完 `slides.js` 或样式后如果没变化，按 `Ctrl+F5` 强制刷新，或关掉标签页重开。
+
+---
+
+## ☁️ 部署到 Cloudflare Pages（可选）
+
+线上地址：<https://guard-our-family.pages.dev/>（案例库：<https://guard-our-family.pages.dev/cases>）
+
+需要 Node.js 22.19 以上。改完内容、`git add` 之后，在项目根目录运行：
+
+```bash
+node scripts/deploy.mjs           # 检查 → 上传 → 验证线上每个文件都能打开
+node scripts/deploy.mjs --check   # 只检查，不上传
+```
+
+- 第一次用或登录过期时，会自动打开浏览器登录 Cloudflare。
+- **只上传 git 已跟踪的文件**，没 `git add` 的不会公开，运行时会列出来提醒。所以没打码的原图千万别 `git add`。
+- 清单或页面里引用了不存在的文件、或文件名大小写对不上，会直接报错、不上传。
+- 想部署到自己的账号、换个网址：先设环境变量 `CF_PAGES_PROJECT=你的项目名`。
 
 ---
 
