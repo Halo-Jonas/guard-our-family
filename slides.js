@@ -34,6 +34,8 @@ window.SLIDES = [
   { file: "case-01b-honda-check.html",    title: "真实案例·召回短信拆解与核实" },
   { file: "case-11-retiree-pension.html", title: "真实案例·退休工资延迟发放" },
   { file: "case-12-ai-anchor.html",       title: "真实案例·AI假主播卖鱼油" },
+  { file: "case-10a-un-xiongan.html",     title: "真实案例·联合国要搬到雄安" },
+  { file: "case-10b-un-timeline.html",    title: "真实案例·一个谣言传了十年" },
   { file: "case-99-summary.html",         title: "真实案例小结" },
   { file: "23-more-drills.html",       title: "再练两条" },
   { file: "24-six-steps.html",         title: "分享流程六步走" },

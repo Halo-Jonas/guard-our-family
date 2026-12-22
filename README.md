@@ -20,8 +20,8 @@
 
 | 双击打开 | 是什么 | 适合 |
 |---|---|---|
-| `index.html` | **主课件**（31 页）：套路 → 查证方法 → 口诀 → 练习 → 3 个精选真实案例 → 收尾 | 一节完整的课 |
-| `cases.html` | **真实案例库**（21 页）：17 个有官方出处的真实诈骗 / 谣言案例，第一页是分类目录 | 讲完主课件后按需挑着讲，或单独办一场「案例分享」 |
+| `index.html` | **主课件**（33 页）：套路 → 查证方法 → 口诀 → 练习 → 4 个精选真实案例 → 收尾 | 一节完整的课 |
+| `cases.html` | **真实案例库**（22 页）：18 个真实诈骗 / 谣言案例，都附核实出处，第一页是分类目录 | 讲完主课件后按需挑着讲，或单独办一场「案例分享」 |
 
 - **翻页**：点屏幕两侧的大圆箭头 `‹ ›`；或按键盘 `←` `→`；手机上左右滑动；底部小圆点可直接跳到某页。
 - **练习题**：练习页上点橙色「👆 点我看破绽」按钮，答案才展开——适合现场先让大家猜、再揭晓；再点一次可以收起答案，回到题目。
@@ -144,7 +144,7 @@ guard-our-family/
 
 ## 📑 每页内容概要
 
-### 主课件 `index.html`（共 31 页）
+### 主课件 `index.html`（共 33 页）
 
 | # | 文件 | 内容 |
 |---|------|------|
@@ -174,13 +174,15 @@ guard-our-family/
 | 24 | `case-01b-honda-check.html` | 拆解：照抄真召回公告、真召回不发钱、看网址认真主人、三步核实 |
 | 25 | `case-11-retiree-pension.html` | 真实案例：**「退休工资延迟发放，不晃脸认证无法调资」**群消息 |
 | 26 | `case-12-ai-anchor.html` | 真实案例：**AI 伪造央视主持人卖「鱼油」**（其实是糖果标准） |
-| 27 | `case-99-summary.html` | 真实案例小结——骗子三招 / 您的三步（停·查·问，96110）/ 黑屏就拔卡断网 |
-| 28 | `23-more-drills.html` | 再练两条（真图配错地点 / 养生文卖货） |
-| 29 | `24-six-steps.html` | 现场查一条的六步流程 |
-| 30 | `25-bottom-line.html` | 最重要的底线——不确定就先不转 |
-| 31 | `26-closing.html` | 结束语——不造谣、不信谣、不传谣 + 温馨全家福 |
+| 27 | `case-10a-un-xiongan.html` | 真实案例：**「联合国要搬到雄安新区」**网帖——揭晓后浮现 4 处红圈破绽（189+4+12=205 票，可会员国只有 193 个） |
+| 28 | `case-10b-un-timeline.html` | 同一个谣言十年换了好几个地方：2015 起源 → 西安 → 成都 → 雄安 |
+| 29 | `case-99-summary.html` | 真实案例小结——骗子三招 / 您的三步（停·查·问，96110）/ 黑屏就拔卡断网 |
+| 30 | `23-more-drills.html` | 再练两条（真图配错地点 / 养生文卖货） |
+| 31 | `24-six-steps.html` | 现场查一条的六步流程 |
+| 32 | `25-bottom-line.html` | 最重要的底线——不确定就先不转 |
+| 33 | `26-closing.html` | 结束语——不造谣、不信谣、不传谣 + 温馨全家福 |
 
-### 真实案例库 `cases.html`（共 21 页）
+### 真实案例库 `cases.html`（共 22 页）
 
 第 1 页是分类目录，最后一页是小结。每个案例都是「先看原文 → 先想想 → 点我看破绽 → 结果和出处」。
 
@@ -196,7 +198,8 @@ guard-our-family/
 | | `case-09-health-rumor.html` | 「4 月 1 日起 70 岁以上老人就医新规」 | 现场还原 |
 | | `case-13-c7-license.html` | 「老头乐」C7 驾照要试点 | ✅ |
 | | `case-17-fake-police-notice.html` | 假冒简阳公安「警情通报：9 死 11 伤」——揭晓后浮现真通报 | ✅ |
-| 🕰️ 旧闻翻新 | `case-10-un-move.html` + `case-10b-un-timeline.html` | 「联合国总部要搬来」——同一个谣言十年换了好几个城市 | ✅ |
+| 🕰️ 旧闻翻新 | `case-10a-un-xiongan.html` | 「联合国要搬到雄安新区」（2026 年 12 月网帖）——票数加起来比会员国还多 | ✅ |
+| | `case-10-un-move.html` + `case-10b-un-timeline.html` | 「联合国总部要迁至西安」（2019 年），以及这个谣言的十年时间线 | ✅ |
 | | `case-16-old-fire-photo.html` | 「游仙区昨晚厂房大火」——揭晓后浮现 2022 年的原微博 | ✅ |
 | | `case-14-ebike-415.html` | 「4·15 电动车淘汰赛，全国严查旧车」（配图还是 AI 生成的） | ✅ |
 | 💰 骗钱套路 | `case-06-free-checkup.html` | 免费按摩、免费体检查出「大病」，每次 1~2 万（北京） | 现场还原 |
@@ -237,16 +240,16 @@ python generate_image.py "……提示词……" -i images/mascot.png -o images/
 | `quiz_impersonate.png` | 第 20 页 | Impersonation scam: worried grandma holding a phone with an urgent money-asking chat; behind, a masked shadowy figure secretly puppeteering a "fake child", cautionary, no text |
 | `quiz_qrcode.png` | 第 21 页 | Fake subsidy QR scam: grandpa raises an open "stop" palm; a dark-sleeved hand pushes forward a phone with a fake red seal + QR code as bait (gold coins, a red envelope, a fish hook hanging from the phone), a ringing alarm clock urging hurry, **no ID card or bank card**, no text |
 | `quiz_health.png` | 第 22 页 | Miracle-cure scam: a sneaky salesman presenting a golden bottle of fake "miracle pills" and sweeping away real prescription medicine; grandpa shakes his head no and points to a trustworthy real doctor, no text |
-| `ending.png` | 第 31 页 | Heartwarming closing: grandpa + grandma with their happy family (children & grandchildren) all smiling, a protective checkmark shield over the whole family, cozy warm tone, no text |
+| `ending.png` | 第 33 页 | Heartwarming closing: grandpa + grandma with their happy family (children & grandchildren) all smiling, a protective checkmark shield over the whole family, cozy warm tone, no text |
 | `why_hard.jpg` | 第 2 页 | A cute toy-like robot runs a printing machine churning out convincing fakes (faceless doctor photo, newspaper, microphone, video clip, paper with red seal); grandpa & grandma puzzled by two nearly identical photos, no text |
 | `ai_prompt.jpg` | 第 12 页（竖版 1024x1536） | Grandpa holds up a large phone and points at it; chat screen with one long message of six bullet lines and the friendly robot replying with a magnifying glass, no text |
 | `recheck.jpg` | 第 13 页 | Grandpa checks an official document with his magnifying glass, robot on a phone stand beside him, pinboard with three cards (link, institution, highlighted line) being ticked off, no text |
 | `keywords.jpg` | 第 15 页 | Grandpa at a desk typing in a tablet search bar; a long scroll of text boils down to three glowing keyword tiles (hospital, calendar, map pin), no text |
 | `rhyme.jpg` | 第 17 页（方形 1280x1280） | Grandpa performs a Chinese clapper-talk (kuaiban) in a courtyard, elderly neighbours clapping along on small stools, musical notes, red lantern, no text |
-| `drill_place.jpg` | 第 28 页（横幅 1536x768） | The very same photo shown twice as two polaroids with different map pins and calendar pages; grandpa spots the trick, no text |
-| `drill_article.jpg` | 第 28 页（横幅 1536x768） | A professional-looking health article scroll that turns into a supplement advert at the end, a broken-link icon, grandpa points at the bottles, no text |
-| `six_steps.jpg` | 第 29 页 | Grandpa teaches a warm community class; screen shows a path of six stepping stones to a green check shield, elderly students seen from behind, no text |
-| `bottom_line.jpg` | 第 30 页 | Grandma calmly moves her finger away from the share button, grandpa gives a thumbs up, a soft golden shield around both, cosy evening living room, no text |
+| `drill_place.jpg` | 第 30 页（横幅 1536x768） | The very same photo shown twice as two polaroids with different map pins and calendar pages; grandpa spots the trick, no text |
+| `drill_article.jpg` | 第 30 页（横幅 1536x768） | A professional-looking health article scroll that turns into a supplement advert at the end, a broken-link icon, grandpa points at the bottles, no text |
+| `six_steps.jpg` | 第 31 页 | Grandpa teaches a warm community class; screen shows a path of six stepping stones to a green check shield, elderly students seen from behind, no text |
+| `bottom_line.jpg` | 第 32 页 | Grandma calmly moves her finger away from the share button, grandpa gives a thumbs up, a soft golden shield around both, cosy evening living room, no text |
 
 ---
 
@@ -257,6 +260,7 @@ python generate_image.py "……提示词……" -i images/mascot.png -o images/
 | 图片 | 来源 | 本项目做的处理 |
 |---|---|---|
 | `case_honda_sms*.jpg` | 网友投稿（项目维护者提供） | 遮挡车牌、号码中间四位、诈骗二维码；标注版加 ①~⑥ 红圈 |
+| `case_un_xiongan*.jpg` | 抖音网帖 2026-12-01（谣言原帖） | 裁掉发布者名字；标注版加 ①~④ 红圈 |
 | `case_un_xian_moments.jpg` | 澎湃新闻 2019-08-01（转载上海网络辟谣，「假」字章为原图所加） | 裁掉底部带网名的评论 |
 | `case_retiree_pension.jpg` | 「白山社会保险」「网信白山」，中国互联网联合辟谣平台 2026-01-15 | 无 |
 | `case_ai_anchor.jpg` | 北京日报 2025-10-15（据央视新闻；「AI伪造广告」为原报道标注，人物形象系 AI 伪造） | 裁出竖屏画面 |
@@ -278,7 +282,7 @@ python generate_image.py "……提示词……" -i images/mascot.png -o images/
 - 真实案例的核实出处（每个页面的 HTML 注释里也有对应链接）：
   - 医保：[敦煌市融媒体中心（凤凰网甘肃）2026-05-25](https://gs.ifeng.com/c/8tOSce6FoHq) · 公安：[央视新闻（公安部刑侦局转发）2026-06-13](https://finance.sina.com.cn/wm/2026-06-13/doc-inichhar1469258.shtml) · AI 孙子：[湖北日报 2026-04-03](https://news.hubeidaily.net/mobile/c_5343735.html) · 快递：[南京市公安局 2026-03-09](https://gaj.nanjing.gov.cn/aqff/202603/t20260309_5801928.html)
   - 免费体检、军人投资：[公安部新闻发布会 2026-06-12](https://finance.sina.com.cn/wm/2026-06-12/doc-iniceccm3497943.shtml) · 社保卡金卡：[新华网（全国网络辟谣）2026-10-13](https://www.xinhuanet.com/government/20261013/a3a68b569cf34ef28720f69d5f5ad154/c.html) · 70 岁就医：[中国互联网联合辟谣平台 2026-03-31](https://www.piyao.org.cn/20260331/dc5a688db7bc4c39bbe7c427c359e13e/c.html)
-  - 联合国总部搬迁：[中国互联网联合辟谣平台 2019-03-20](https://www.piyao.org.cn/2019-03/20/c_1210086848.htm) · [澎湃新闻 2019-08-01](https://m.thepaper.cn/newsDetail_forward_4061891) · [澎湃新闻 2019-08-18](https://m.thepaper.cn/newsDetail_forward_4195255) · [今日辟谣 2024-10-18（成都）](https://www.xiongan.gov.cn/2024-10/18/c_1212405483.htm)
+  - 联合国总部搬迁：[中国互联网联合辟谣平台 2019-03-20](https://www.piyao.org.cn/2019-03/20/c_1210086848.htm) · [澎湃新闻 2019-08-01](https://m.thepaper.cn/newsDetail_forward_4061891) · [澎湃新闻 2019-08-18](https://m.thepaper.cn/newsDetail_forward_4195255) · [今日辟谣 2024-10-18（成都）](https://www.xiongan.gov.cn/2024-10/18/c_1212405483.htm) · 雄安版：[谣言原帖（抖音 2026-12-01）](https://www.douyin.com/note/7714205440045277289)、[「密迁雄安」网文（2025-02-28）](https://www.toutiao.com/article/7476102567978631699/)，对照[联合国官网（193 个会员国）](https://www.un.org/zh/about-us)、[《联合国宪章》第五章](https://www.un.org/zh/about-us/un-charter/chapter-5)；截至 2026-12-22 未查到官方针对雄安版的专门辟谣
   - 退休工资：[联合辟谣平台 2026-01-15](https://www.piyao.org.cn/20260114/d475ac4e095840d2868f7863c36ecfec/c.html) · AI 假主播：[北京市市场监管局 2025-10-16](https://scjgj.beijing.gov.cn/zwxx/scjgdt/202510/t20251016_4226645.html)、[北京日报 2025-10-15](https://news.bjd.com.cn/2025/10/15/11354110.shtml) · C7 驾照：[今日辟谣 2025-11-24](https://kfqgw.beijing.gov.cn/zwgkkfq/ztzl/qwpy/202511/t20251124_4302418.html)
   - 电动车：[上海辟谣平台 2026-04-16](https://m.jfdaily.com/wx/detail.do?id=1097571) · AI 地震男孩：[联合辟谣平台 2025-01-09](https://www.piyao.org.cn/20250109/f71d2e0ff091441c8541d0c58ce5354d/c.html) · 绵阳旧照片：[联合辟谣平台 2026-04-21](https://www.piyao.org.cn/20260420/38687a2b2ce54608a716ebbd645e59a4/c.html) · 简阳假通报：[联合辟谣平台 2026-12-09](https://www.piyao.org.cn/20261209/cca64446485f4b4eb29a81e9692dde20/c.html)
   - 车企召回：[市场监管总局召回公告（2025-06-30）](https://www.mee.gov.cn/ywgz/dqhjbh/ydyhjgl/jdcpfzh/202506/t20250630_1122197.shtml) · [市场监管总局防骗提醒（2026-11-17）](https://www.samr.gov.cn/xw/sj/art/2026/art_0d29e363e0924c82b61b1b1bb6ea6b1b.html) · [深圳市公安局通报（2026-12-11）](https://ga.sz.gov.cn/JMHD/YWZSK/XJGL_ZS/content/post_13107841.html)

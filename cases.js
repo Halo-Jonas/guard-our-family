@@ -20,7 +20,8 @@ window.SLIDES = [
   { file: "case-13-c7-license.html",        title: "老头乐C7驾照" },
   { file: "case-17-fake-police-notice.html",title: "假冒警情通报" },
   // —— 旧闻翻新 ——
-  { file: "case-10-un-move.html",           title: "联合国总部要搬来" },
+  { file: "case-10a-un-xiongan.html",       title: "联合国要搬到雄安" },
+  { file: "case-10-un-move.html",           title: "联合国要搬到西安" },
   { file: "case-10b-un-timeline.html",      title: "一个谣言传了十年" },
   { file: "case-16-old-fire-photo.html",    title: "昨晚厂房大火是旧照片" },
   { file: "case-14-ebike-415.html",         title: "4·15电动车淘汰赛" },
