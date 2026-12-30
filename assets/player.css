@@ -41,6 +41,9 @@ html,body{height:100%;margin:0;background:var(--blue-deep);overflow:hidden;}
 .page-num{right:1rem;font-size:1.5rem;font-weight:800;color:var(--blue);}
 .hint{left:1rem;font-size:1.3rem;color:var(--ink-soft);}
 
+/* 页面里正在放大看图（见 slide.js）：收起外壳的按钮 */
+.zoomed .nav-btn,.zoomed .dots,.zoomed .page-num,.zoomed .hint{visibility:hidden;}
+
 /* 清单为空时的提示 */
 #empty{
   position:fixed;inset:0;display:none;align-items:center;justify-content:center;

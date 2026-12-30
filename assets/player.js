@@ -90,6 +90,7 @@
   function go(n) {
     idx = Math.max(0, Math.min(LIST.length - 1, n));
     missOverlay.style.display = 'none';       // 先藏起「缺页」提示
+    document.body.classList.remove('zoomed');
     pageLoaded = false;
     stage.src = 'slides/' + LIST[idx].file;   // iframe 导航（file:// 下也可用）
     Array.prototype.forEach.call(dotsWrap.children, function (d, i) {
@@ -137,6 +138,10 @@
     if (m.__slideLoaded) {          // 页面报到成功
       pageLoaded = true;
       missOverlay.style.display = 'none';
+      return;
+    }
+    if (m.__slideZoom !== undefined) {       // 页面里正在放大看图：收起箭头、圆点，免得挡住
+      document.body.classList.toggle('zoomed', !!m.__slideZoom);
       return;
     }
     if (m.__slideGoFile) {          // 页面里的 data-go 链接：跳到指定文件那一页

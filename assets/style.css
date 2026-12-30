@@ -311,7 +311,38 @@ p,.card,.msg,.flaw,.aitem,.result,.bubble,.aside,.punch,.quiz-msg,.step,.tl{text
   font-size:1.6rem;font-weight:900;padding:.15em .7em;border-radius:.6rem;border:.15rem solid #fff;
   box-shadow:0 .3rem .9rem rgba(46,158,107,.35);white-space:nowrap;
 }
-.revealed .shot .proof{opacity:1;transform:rotate(2deg);}
+.revealed .shot .proof{opacity:1;transform:rotate(2deg);pointer-events:auto;}
+
+/* 点图放大（按钮和大图层都由 slide.js 自动加上） */
+.shot{cursor:zoom-in;}
+.zoom-btn{
+  position:absolute;right:-1.2rem;bottom:-1.4rem;z-index:2;cursor:zoom-in;white-space:nowrap;   /* 往图外挪一点，少挡截图上的字 */
+  font-family:inherit;font-size:1.7rem;font-weight:900;line-height:1.4;color:#fff;background:var(--blue);
+  border:.15rem solid #fff;border-radius:999px;padding:.15em .8em;box-shadow:0 .3rem .9rem rgba(26,58,107,.35);
+}
+.zoom-btn:hover{background:var(--blue-deep);}
+.shot .proof .zoom-btn{visibility:hidden;}
+.revealed .shot .proof .zoom-btn{visibility:visible;}
+.revealed .has-proof > .zoom-btn{visibility:hidden;}   /* 证据图浮现后，提示换到证据图上；底下那张照样能点 */
+.zoom{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:#14243d;}
+.zoom[hidden]{display:none;}
+.zoom-bar{flex:none;display:flex;align-items:center;gap:1.2rem;padding:.7rem 1.6rem;background:var(--blue-deep);}
+.zoom-tip{margin-right:auto;font-size:2rem;font-weight:700;color:#dcebfb;}
+.zoom-bar button{
+  font-family:inherit;font-size:2.2rem;font-weight:900;line-height:1.3;white-space:nowrap;cursor:pointer;
+  color:var(--blue-deep);background:#fff;border:0;border-radius:.9rem;padding:.3em .9em;
+}
+.zoom-bar button:disabled{opacity:.4;cursor:default;}
+.zoom-bar .z-close{background:var(--warm);color:#3a2600;}
+.zoom-bar button:focus-visible{outline:.3rem solid var(--blue-mid);outline-offset:.15rem;}
+.zoom-stage{
+  flex:1;min-height:0;position:relative;display:flex;overflow:auto;cursor:grab;user-select:none;
+  overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-width:none;
+}
+.zoom-stage::-webkit-scrollbar{display:none;}
+.zoom-stage:active{cursor:grabbing;}
+.zoom-stage.fits{cursor:zoom-out;}
+.zoom-stage img{display:block;flex:none;height:auto;margin:auto;}
 
 /* 真实案例（无截图）：左边「现场还原」，右边点击揭晓
    .bubble 里只放报道原文（引号内为原话），.aside 放过程叙述。 */
@@ -380,6 +411,8 @@ p,.card,.msg,.flaw,.aitem,.result,.bubble,.aside,.punch,.quiz-msg,.step,.tl{text
   .trick{grid-template-columns:13rem 1fr;}
   .trick img{height:9rem;}
   .shot img{height:auto;max-height:60rem;}
+  .zoom-bar{justify-content:space-between;gap:.8rem;padding:.9rem 1rem;}
+  .zoom-tip{display:none;}
   .mantra-row{grid-template-columns:11rem 1fr;gap:1.2rem;}
   .mantra-row .word{font-size:3.8rem;}
   .mantra-row .say{font-size:2.4rem;}
